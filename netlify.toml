@@ -1,0 +1,37 @@
+# Netlify reads this file from the repository root — unless a "base directory"
+# is set in the Netlify UI, in which case it reads the copy in that directory
+# instead. Leave the UI base directory EMPTY so this file is the single source
+# of truth for the build.
+[build]
+  # Relative to the repo root.
+  base = "site"
+  command = "npm run build"
+  # Relative to `base`, so this resolves to site/dist.
+  publish = "dist"
+
+[build.environment]
+  # Vite/rolldown require ^20.19 || >=22.12. Pinned so Netlify's default Node
+  # version changing under us can't break the build. Verified with a clean
+  # `npm ci && npm run build` on 22.23.
+  NODE_VERSION = "22"
+
+# Client-side routing: every unmatched path serves the SPA shell so
+# /work/:id resolves on a hard refresh or a direct link.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Hashed build assets are immutable; everything else revalidates.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
