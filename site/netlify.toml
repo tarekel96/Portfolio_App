@@ -1,0 +1,25 @@
+[build]
+  base = "site"
+  command = "npm run build"
+  publish = "site/dist"
+
+# Client-side routing: every unmatched path serves the SPA shell so
+# /work/:id resolves on a hard refresh or a direct link.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Hashed build assets are immutable; everything else revalidates.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
