@@ -2,13 +2,15 @@ import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
+import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
+import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import DownloadIcon from '@mui/icons-material/Download';
-import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
 import { alpha } from '@mui/material/styles';
 import { profile } from '../content';
+import { socialIcons } from '../components/icons';
 
 export function Hero() {
   return (
@@ -17,7 +19,7 @@ export function Hero() {
       sx={{
         position: 'relative',
         overflow: 'hidden',
-        py: { xs: 10, md: 16 },
+        py: { xs: 9, md: 14 },
         // A single soft accent wash. No layered gradients.
         '&::before': {
           content: '""',
@@ -35,48 +37,31 @@ export function Hero() {
       <Container sx={{ position: 'relative' }}>
         <Stack
           direction={{ xs: 'column-reverse', md: 'row' }}
-          spacing={{ xs: 5, md: 8 }}
+          spacing={{ xs: 4, md: 8 }}
           sx={{ alignItems: 'center' }}
         >
-          <Stack spacing={3} sx={{ flex: 1, minWidth: 0 }}>
-            {/* Stacks on narrow screens; the separator only appears once the
-                two halves actually sit on one line. */}
-            <Stack
-              direction={{ xs: 'column', sm: 'row' }}
-              spacing={{ xs: 0, sm: 1 }}
-              sx={{ alignItems: { xs: 'flex-start', sm: 'center' } }}
-            >
-              <Typography variant="overline" color="primary">
-                {profile.title}
-              </Typography>
-              <Typography
-                variant="overline"
-                color="text.secondary"
-                sx={{ display: { xs: 'none', sm: 'block' } }}
-              >
-                ·
-              </Typography>
-              <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
-                <PlaceOutlinedIcon sx={{ fontSize: 15, color: 'text.secondary' }} />
-                <Typography variant="overline" color="text.secondary">
-                  {profile.location}
-                </Typography>
-              </Stack>
-            </Stack>
+          <Stack spacing={2.5} sx={{ flex: 1, minWidth: 0 }}>
+            <Typography variant="overline" color="text.secondary">
+              {profile.location}
+            </Typography>
 
-            <Typography variant="h1" component="h1" sx={{ maxWidth: 980 }}>
+            <Typography variant="h1" component="h1">
               {profile.headline}
             </Typography>
 
             <Typography
               variant="subtitle1"
               color="text.secondary"
-              sx={{ maxWidth: 660, fontSize: { md: '1.1875rem' } }}
+              sx={{ maxWidth: 620, fontSize: { md: '1.1875rem' } }}
             >
               {profile.subheadline}
             </Typography>
 
-            <Stack direction="row" spacing={1.5} sx={{ flexWrap: 'wrap', gap: 1.5, pt: 1 }}>
+            <Stack
+              direction="row"
+              spacing={1.5}
+              sx={{ flexWrap: 'wrap', gap: 1.5, alignItems: 'center', pt: 0.5 }}
+            >
               <Button
                 variant="contained"
                 size="large"
@@ -85,9 +70,10 @@ export function Hero() {
               >
                 Selected work
               </Button>
-              <Button variant="outlined" size="large" href="#experience">
-                Experience
+              <Button variant="outlined" size="large" href="#contact">
+                Get in touch
               </Button>
+
               {profile.resumeUrl && (
                 <Button
                   variant="text"
@@ -99,6 +85,27 @@ export function Hero() {
                   Resume
                 </Button>
               )}
+
+              <Stack direction="row" spacing={0.5}>
+                {profile.links.map((link) => {
+                  const Icon = socialIcons[link.icon];
+                  const external = link.href.startsWith('http');
+                  return (
+                    <Tooltip key={link.label} title={link.label}>
+                      <IconButton
+                        href={link.href}
+                        aria-label={link.label}
+                        sx={{ color: 'text.secondary' }}
+                        {...(external
+                          ? { target: '_blank', rel: 'noopener noreferrer' }
+                          : {})}
+                      >
+                        <Icon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                  );
+                })}
+              </Stack>
             </Stack>
           </Stack>
 
@@ -107,8 +114,8 @@ export function Hero() {
               src={profile.photoUrl}
               alt={profile.name}
               sx={{
-                width: { xs: 132, md: 216 },
-                height: { xs: 132, md: 216 },
+                width: { xs: 116, md: 200 },
+                height: { xs: 116, md: 200 },
                 border: '1px solid',
                 borderColor: 'divider',
                 flexShrink: 0,
