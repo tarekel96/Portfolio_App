@@ -14,7 +14,7 @@ export function SelectedWork() {
       id="work"
       eyebrow="Selected work"
       title="Case studies"
-      intro="Five projects that best represent how I work. Professional case studies are described at a level that respects employer confidentiality; public links appear where public code exists."
+      intro="Professional work is described at a level that respects employer confidentiality."
     >
       <Box
         sx={{

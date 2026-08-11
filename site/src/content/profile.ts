@@ -1,4 +1,4 @@
-import type { Capability, Profile } from './types.ts';
+import type { ExpertiseArea, Profile } from './types.ts';
 
 export const profile: Profile = {
   name: 'Tarek El-Hajjaoui',
@@ -6,15 +6,12 @@ export const profile: Profile = {
   location: 'Southern California',
   email: 'tarekel96@gmail.com',
 
-  headline:
-    'Senior full-stack software engineer building cloud-native platforms, AI-powered workflows, and reliable data systems.',
+  headline: 'Senior Full-Stack Software Engineer',
   subheadline:
-    'I design backend-heavy systems on AWS and bring full-stack, data engineering, and applied machine-learning experience to complex product problems.',
+    'I build reliable cloud, data, and AI-enabled platforms on AWS — the backend services, the distributed workflows, and the interfaces on top.',
 
-  bio: [
-    'I am a Senior Fullstack Developer who builds cloud-native applications, distributed backend systems, and AI-powered workflows. My recent work has focused on event-driven platforms and document-intelligence systems on AWS, including reusable extraction services, configurable generative-AI workflows, workflow observability, and automated end-to-end validation.',
-    'My background extends across the full application and data lifecycle. I have designed high-throughput APIs and Kafka pipelines, built Python/SQL ETL systems and analytics platforms, led full-stack modernizations spanning Flask services and React/frontend development, and completed a Master of Data Science with applied computer-vision research. That range helps me connect architecture, implementation, data, and user experience rather than treating them as separate concerns.',
-  ],
+  // ~95 words. Connects the four threads without retelling the timeline below.
+  bio: 'I am a Senior Fullstack Developer at Pacific Life, where I design event-driven platforms and document-intelligence systems on AWS. Most of my work is backend — Python services, distributed workflows, and the tooling that makes them observable — but I have led full-stack delivery through React and owned the data layer underneath it: ETL, normalization, and streaming at volume. An M.S. in Data Science and applied computer-vision research at CHOC give me a working understanding of the ML side, which matters more now that the AI platforms I build are production systems.',
 
   links: [
     { label: 'GitHub', href: 'https://github.com/tarekel96', icon: 'github' },
@@ -27,53 +24,66 @@ export const profile: Profile = {
   ],
 
   // No public resume download by choice. To offer one later, drop the PDF in
-  // `public/` and set this to its path — the header, hero, and contact buttons
-  // all appear automatically.
+  // `public/` and set this to its path — the hero, header, contact, and
+  // mobile-drawer links all appear automatically.
   resumeUrl: null,
 
-  // Set to null to render the hero without a portrait.
   photoUrl: '/assets/tarek.jpg',
 };
 
 /**
- * The restrained set of highlighted capabilities on the home page.
- * Ordered to match the narrative hierarchy: backend/AWS first, breadth after.
+ * Four areas, one sentence each. This replaced a six-card capability grid plus
+ * a separate six-group skills section that said much of the same thing twice.
+ * Technologies are representative, not an inventory.
  */
-export const capabilities: Capability[] = [
+export const expertise: ExpertiseArea[] = [
+  {
+    icon: 'fullstack',
+    title: 'Full-Stack Engineering',
+    description:
+      'Python services and REST APIs on the backend, React on the front, and the Backend-for-Frontend layer that keeps the contract between them honest.',
+    technologies: ['Python', 'FastAPI', 'Flask', 'React', 'Redux', 'REST APIs'],
+  },
   {
     icon: 'cloud',
-    title: 'AWS & Serverless Architecture',
+    title: 'AWS & Cloud Platforms',
     description:
-      'Event-driven systems built on Lambda, S3, SQS, Step Functions, EventBridge, and DocumentDB, with persistent workflow state and stage-level observability.',
-  },
-  {
-    icon: 'backend',
-    title: 'Backend & Distributed Systems',
-    description:
-      'Python and FastAPI services, REST API design, schema-driven transformation of complex industry data, and asynchronous coordination across decoupled stages.',
-  },
-  {
-    icon: 'ai',
-    title: 'AI Application Platforms',
-    description:
-      'Document intelligence with Bedrock, Textract, and Comprehend — reusable prompting engines, structured output schemas, and validated generated configuration.',
+      'Event-driven serverless architecture with durable workflow state, built so you can always answer where a job is and why it failed.',
+    technologies: [
+      'Lambda',
+      'Step Functions',
+      'SQS',
+      'S3',
+      'DocumentDB',
+      'CloudWatch',
+    ],
   },
   {
     icon: 'data',
     title: 'Data Engineering',
     description:
-      'ETL pipelines, dimensional and normalized data modeling, Kafka streaming, and analytics platforms across Snowflake, BigQuery, Databricks, and SQL Server.',
+      'ETL and normalization across source systems that disagree with each other, plus high-volume streaming and warehouse work.',
+    technologies: [
+      'SQL',
+      'Kafka',
+      'Snowflake',
+      'BigQuery',
+      'SQL Server',
+      'Power BI',
+    ],
   },
   {
-    icon: 'frontend',
-    title: 'Full-Stack Delivery',
+    icon: 'ai',
+    title: 'Applied AI & Machine Learning',
     description:
-      'React applications with Redux and Context, Backend-for-Frontend design, asynchronous UI workflows, and GraphQL data integration.',
-  },
-  {
-    icon: 'leadership',
-    title: 'Technical Leadership',
-    description:
-      'Technical lead on compliance modernization, mentoring junior engineers, mob programming, code review, and requirements work directly with business stakeholders.',
+      'Document intelligence and generative-AI workflows in production, grounded in an M.S. in Data Science and hands-on model experimentation.',
+    technologies: [
+      'Bedrock',
+      'Bedrock Data Automation',
+      'Textract',
+      'Comprehend',
+      'scikit-learn',
+      'pandas',
+    ],
   },
 ];
