@@ -48,7 +48,7 @@ export function Layout() {
 
       <Header />
 
-      <Box component="main" id="main" sx={{ flexGrow: 1, pt: { xs: 8, md: 9 } }}>
+      <Box component="main" id="main" tabIndex={-1} sx={{ flexGrow: 1, pt: { xs: 8, md: 9 } }}>
         <Outlet />
       </Box>
 

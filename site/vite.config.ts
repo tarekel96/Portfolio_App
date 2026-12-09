@@ -5,7 +5,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 // Explicit path with extension: Vite's native config loader cannot resolve a
 // directory index or an extensionless import here.
-import { caseStudies, site } from './src/content/index.ts';
+import { caseStudies, portfolioPage, site } from './src/content/index.ts';
 
 const distDir = join(dirname(fileURLToPath(import.meta.url)), 'dist');
 
@@ -18,7 +18,7 @@ function sitemap(): Plugin {
     name: 'generate-sitemap',
     apply: 'build',
     async closeBundle() {
-      const paths = ['/', ...caseStudies.map((study) => `/work/${study.id}`)];
+      const paths = ['/', portfolioPage.path, ...caseStudies.map((study) => `/work/${study.id}`)];
       const lastmod = new Date().toISOString().slice(0, 10);
 
       const xml = [

@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 
 interface SectionProps {
   id?: string;
@@ -22,10 +22,13 @@ interface SectionProps {
  * stays uniform without per-section tweaking.
  */
 export function Section({ id, eyebrow, title, intro, tinted, children }: SectionProps) {
+  const headingId = useId();
+
   return (
     <Box
       component="section"
       id={id}
+      aria-labelledby={title ? headingId : undefined}
       sx={{
         py: { xs: 8, md: 12 },
         backgroundColor: tinted ? 'var(--surface)' : 'transparent',
@@ -41,7 +44,7 @@ export function Section({ id, eyebrow, title, intro, tinted, children }: Section
                 {eyebrow}
               </Typography>
             )}
-            {title && <Typography variant="h2" component="h2">{title}</Typography>}
+            {title && <Typography id={headingId} variant="h2" component="h2">{title}</Typography>}
             {intro && (
               <Typography variant="subtitle1" color="text.secondary">
                 {intro}

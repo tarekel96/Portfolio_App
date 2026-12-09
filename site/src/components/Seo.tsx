@@ -1,39 +1,37 @@
-import { Helmet } from 'react-helmet-async';
-import { site } from '../content';
+import { useLayoutEffect } from 'react';
+import { profile, site } from '../content';
 
 interface SeoProps {
-  /** Page title. The site name is appended automatically unless `exact`. */
   title: string;
   description?: string;
-  /** Path relative to the site root, e.g. "/work/document-intelligence". */
   path?: string;
-  /** Use the title verbatim instead of appending the site name. */
   exact?: boolean;
 }
 
 export function Seo({ title, description = site.description, path = '/', exact }: SeoProps) {
-  const fullTitle = exact ? title : `${title} — Tarek El-Hajjaoui`;
+  const fullTitle = exact ? title : `${title} — ${profile.name}`;
   const url = `${site.url}${path}`;
 
-  return (
-    <Helmet>
-      <title>{fullTitle}</title>
-      <meta name="description" content={description} />
-      <link rel="canonical" href={url} />
+  // Update the static tags from index.html so route changes keep one value per field.
+  useLayoutEffect(() => {
+    document.title = fullTitle;
+    document.head.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
 
-      <meta property="og:type" content="website" />
-      <meta property="og:site_name" content="Tarek El-Hajjaoui" />
-      <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
-      <meta property="og:url" content={url} />
-      <meta property="og:image" content={`${site.url}${site.image}`} />
+    const fields = {
+      'name="description"': description,
+      'property="og:title"': fullTitle,
+      'property="og:description"': description,
+      'property="og:url"': url,
+      'property="og:image"': `${site.url}${site.image}`,
+      'name="twitter:title"': fullTitle,
+      'name="twitter:description"': description,
+      'name="twitter:image"': `${site.url}${site.image}`,
+    };
 
-      {/* `summary`, not `summary_large_image`: the preview image is a square
-          portrait, which a wide card would crop badly. */}
-      <meta name="twitter:card" content="summary" />
-      <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={`${site.url}${site.image}`} />
-    </Helmet>
-  );
+    for (const [attribute, content] of Object.entries(fields)) {
+      document.head.querySelector(`meta[${attribute}]`)?.setAttribute('content', content);
+    }
+  }, [description, fullTitle, url]);
+
+  return null;
 }

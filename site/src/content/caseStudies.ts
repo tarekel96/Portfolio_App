@@ -1,15 +1,5 @@
 import type { CaseStudy } from './types.ts';
 
-/**
- * Five case studies, ordered to tell one story: AWS platform engineering and
- * AI applications first, distributed systems next, then full-stack leadership
- * and applied ML.
- *
- * Each is problem → what I owned → outcome. Professional work is described at
- * a level that respects employer confidentiality: no internal service or
- * product names, storage locations, proprietary schemas, or vendor security
- * tooling. Public links appear only where public code exists.
- */
 export const caseStudies: CaseStudy[] = [
   {
     id: 'bedrock-extraction-platform',
@@ -18,85 +8,77 @@ export const caseStudies: CaseStudy[] = [
     context: 'Pacific Life',
     period: '2024 — Present',
     summary:
-      'Onboarding a new insurance form meant hand-writing extraction configuration for every version and page. I built a platform that generates the extraction blueprint from the form itself, validates it, and registers it as a versioned artifact.',
+      'I built a reusable platform for extracting structured data from forms with Amazon Bedrock Data Automation.',
     problem:
-      'Every new form type, version, and page needed its own extraction configuration, plus ongoing maintenance as forms changed. Onboarding was the bottleneck, not extraction.',
+      'Adding new forms required manual setup, and entering data from those forms took time away from review.',
     owned:
-      'The platform end to end: the extraction API, page-level document handling, blueprint selection, asynchronous results handling, and a two-stage generative workflow that produces a typed field dictionary and turns it into a blueprint schema.',
+      'I developed a reusable extraction capability with configurable schemas and validation checks. It supports different forms and lets teams adapt extraction as requirements change.',
     outcome:
-      'Form onboarding is largely automated and the pattern is reusable rather than tied to any one form. Generated configuration is structurally validated against expected field keys before it is registered, so model output never reaches production unchecked.',
-    stack: ['Python', 'Bedrock Data Automation', 'Lambda', 'S3', 'Boto3'],
-    confidential: true,
+      'Automated extraction and AI-assisted field suggestions reduced manual entry and helped teams focus on checking extracted data.',
+    stack: ['Python', 'Amazon Bedrock', 'Bedrock Data Automation'],
   },
-
   {
     id: 'document-intelligence',
-    title: 'Underwriting Document Intelligence',
+    title: 'Medical Document Intelligence',
     category: 'AI & Document Intelligence',
     context: 'Pacific Life',
     period: '2024 — Present',
     summary:
-      'Underwriters read very long attending-physician statements to extract a handful of decisions. I built a configurable workflow that extracts, masks PII deterministically, and returns structured output — now serving several use cases from one platform.',
+      'I built an in-house capability to summarize medical documents and return structured information for review.',
     problem:
-      'Long clinical documents had to be summarized reliably, and they carry sensitive personal information that has to be handled consistently before any content reaches a generative-AI stage.',
+      'Long medical documents took time to review, and any automation needed to account for the sensitivity of the source material.',
     owned:
-      'The orchestration, the extraction and masking stages, and a reusable prompting engine supporting model selection, prompt templates, and structured output schemas.',
+      'I developed document processing with OCR, configurable language models, and privacy controls. I also built AI-assisted field mapping and corrections, along with email thread summaries, suggested replies, and follow-up recommendations.',
     outcome:
-      'One configurable platform serves document summarization, field-mapping suggestions, and email workflows. Masking is deterministic — the same value always masks to the same token — so entity identity survives and summaries stay coherent.',
-    stack: ['Step Functions', 'Textract', 'Comprehend', 'Bedrock', 'DocumentDB'],
-    confidential: true,
+      'Structured summaries helped reviewers find relevant information and reduced reliance on external services. Field suggestions supported review and validation across documents.',
+    stack: ['Amazon Bedrock', 'Amazon Textract', 'Amazon Comprehend'],
   },
-
   {
     id: 'event-driven-intake',
-    title: 'Event-Driven Underwriting Intake',
+    title: 'Event-Driven Document Intake',
     category: 'Backend & Distributed Systems',
     context: 'Pacific Life',
     period: '2024 — Present',
     summary:
-      'Electronic applications pass through several independent stages before a case exists, and any stage can fail silently. I built the intake platform, the durable workflow state behind it, and the regression harness that exercises the whole pipeline.',
+      'I designed Python and AWS services to process high volumes of incoming documents and normalize data for downstream applications.',
     problem:
-      'The primary electronic-submission path was designed for 50,000+ concurrent documents across loosely coupled stages, where "which stage is this case in, and did it fail?" had to be answerable at volume.',
+      'Processing large volumes of submissions meant coordinating independent services and making inconsistent source data usable across applications.',
     owned:
-      'The backend services and event-driven coordination, a schema-driven ACORD TX121 parser that resolves meaning through type codes, and an automated regression harness that drives test cases through production boundaries.',
+      'I built FastAPI services with asynchronous messaging and workflow orchestration. I also developed schema-driven transformations to standardize complex input data.',
     outcome:
-      'Workflow state is persisted rather than inferred from queue position, so stage-level status is always queryable. The harness validates the full distributed workflow in about two minutes, which made changing any single stage far cheaper.',
-    stack: ['Python', 'FastAPI', 'Lambda', 'SQS', 'DocumentDB'],
-    confidential: true,
+      'The platform supported high-volume processing, made it easier to track progress, and produced consistent records for downstream services.',
+    stack: ['Python', 'FastAPI', 'AWS Lambda', 'Amazon SQS'],
   },
-
   {
-    id: 'reg60-modernization',
-    title: 'Reg60 Operations Modernization',
+    id: 'full-stack-modernization',
+    title: 'Full-Stack Application Modernization',
     category: 'Full-Stack Leadership',
     context: 'Pacific Life',
     period: '2024',
     summary:
-      'A regulatory operations workflow was spread across three applications and a hand-populated Excel calculator. As technical lead I consolidated it into one application for data collection, rate calculation, and PDF generation.',
+      'I led the modernization of an operations workflow that had been spread across several tools and manual steps.',
     problem:
-      'Getting one case through the process meant moving between systems, re-entering data, and hand-populating a spreadsheet that produced a figure the rest of the workflow depended on.',
+      'Users had to move between tools and re-enter information to complete their work.',
     owned:
-      'Technical lead: Backend-for-Frontend design, workflow-level state architecture, the polling model for asynchronous PDF generation, and mentoring the junior engineers who built it with me.',
+      'I led architectural design and full-stack delivery, worked with business partners to clarify requirements, and mentored junior engineers through implementation and review.',
     outcome:
-      'Four systems became one. Absorbing the calculator rather than integrating with it removed the manual step and its entire error class — an integration would have automated around the problem while leaving it in place.',
-    stack: ['Flask', 'React', 'Redux', 'Python'],
-    confidential: true,
+      'The consolidated application reduced duplicate data entry and simplified the workflow for users.',
+    stack: ['Python', 'Flask', 'React', 'Redux'],
   },
-
   {
     id: 'explainable-computer-vision',
     title: 'Explainable Computer Vision',
     category: 'Applied Machine Learning',
     context: 'Research project · CHOC',
-    period: 'Oct — Dec 2023',
+    period: 'October — December 2023',
     summary:
-      'A rare-disease research engagement where a model that could not explain itself was of little use. I built an experimentation framework that searches feature-extraction and model hyperparameters together, then maps learned coefficients back to the image regions driving each classification.',
+      'I developed and evaluated an interpretable computer vision pipeline for a completed research project at Children’s Hospital of Orange County.',
     problem:
-      'Computer-vision research into Juvenile Dermatomyositis needed models researchers could interrogate, not just scores they had to trust.',
+      'Researchers needed to evaluate model performance and inspect which parts of an image contributed to a prediction.',
     owned:
-      'A custom scikit-learn-compatible HOG transformer, reusable pipelines combining feature extraction and SVM classification, GridSearchCV with stratified cross-validation, and the feature-weight visualizations.',
+      'I built a scikit-learn pipeline that combined histogram of oriented gradients (HOG) feature extraction with a support vector machine (SVM). I tuned feature and model hyperparameters with grid search and stratified cross-validation.',
     outcome:
-      'Feature extraction, model selection, evaluation, and explanation compose into one pipeline. The linked repository demonstrates the methodology on a public car-versus-bike dataset — it publishes no CHOC medical data, and any metric shown there describes that public dataset, not clinical performance.',
+      'I mapped learned SVM coefficients back to image regions and evaluated predictions using ROC AUC, F1, precision, recall, and accuracy. The public repository demonstrates the method on a car-versus-bicycle dataset.',
     stack: ['Python', 'scikit-learn', 'HOG', 'SVM', 'GridSearchCV'],
     link: {
       label: 'Methodology repository',
