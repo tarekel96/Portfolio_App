@@ -27,8 +27,8 @@ export interface Profile {
   headline: string;
   /** One sentence under the headline. Keep it to one. */
   subheadline: string;
-  /** About section. Target 75–100 words total. */
-  bio: string;
+  /** Paragraphs for the About section. */
+  bio: string[];
   links: SocialLink[];
   /** Path to a resume PDF in `public/`, or null to hide all resume links. */
   resumeUrl: string | null;
@@ -40,9 +40,6 @@ export interface ExpertiseArea {
   /** Icon key resolved in `components/icons.tsx`. */
   icon: 'fullstack' | 'cloud' | 'data' | 'ai';
   title: string;
-  /** One sentence. */
-  description: string;
-  /** Representative, not exhaustive. Aim for 6–7. */
   technologies: string[];
 }
 
@@ -53,12 +50,9 @@ export interface Role {
   location: string;
   /** Display string, e.g. "March 2024 — Present". */
   period: string;
-  /** Two highlights for recent roles, one for older ones. Never more. */
   highlights: string[];
   /** Compact tag set, not a full inventory. */
   stack: string[];
-  /** Case study ids (from `caseStudies.ts`) produced during this role. */
-  caseStudyIds?: string[];
 }
 
 export interface CaseStudy {
@@ -82,12 +76,25 @@ export interface CaseStudy {
   stack: string[];
   /** Public repo/demo link. Only set when public code genuinely exists. */
   link?: { label: string; href: string };
-  /** Professional work with no public code; renders a confidentiality note. */
-  confidential?: boolean;
 }
 
 export interface Education {
   institution: string;
   credential: string;
   period: string;
+  honors?: string[];
+}
+
+export interface Project {
+  title: string;
+  description: string;
+  stack: string[];
+  repository: string;
+  demo?: string;
+}
+
+export interface ProjectGroup {
+  id: string;
+  title: string;
+  projects: Project[];
 }

@@ -2,16 +2,18 @@ import type { ExpertiseArea, Profile } from './types.ts';
 
 export const profile: Profile = {
   name: 'Tarek El-Hajjaoui',
-  title: 'Senior Fullstack Developer',
+  title: 'Senior Full-Stack Developer',
   location: 'Southern California',
   email: 'tarekel96@gmail.com',
 
   headline: 'Senior Full-Stack Software Engineer',
   subheadline:
-    'I build reliable cloud, data, and AI-enabled platforms on AWS — the backend services, the distributed workflows, and the interfaces on top.',
+    'I build backend services, distributed systems, and AI-powered applications on AWS.',
 
-  // ~95 words. Connects the four threads without retelling the timeline below.
-  bio: 'I am a Senior Fullstack Developer at Pacific Life, where I design event-driven platforms and document-intelligence systems on AWS. Most of my work is backend — Python services, distributed workflows, and the tooling that makes them observable — but I have led full-stack delivery through React and owned the data layer underneath it: ETL, normalization, and streaming at volume. An M.S. in Data Science and applied computer-vision research at CHOC give me a working understanding of the ML side, which matters more now that the AI platforms I build are production systems.',
+  bio: [
+    'I’m a Senior Full-Stack Developer at Pacific Life. I design cloud-native applications on AWS, from backend APIs and distributed, event-driven systems to the interfaces people use to review their results. A focus of my work is building production AI applications that turn unstructured documents into data people can validate and use.',
+    'I lead technical design, work with business partners, and mentor junior engineers. I hold a Master of Data Science from the University of California, Irvine, and a bachelor’s degree in Software Engineering from Chapman University. My data science training helps me evaluate model behavior and design better checks for AI-assisted workflows.',
+  ],
 
   links: [
     { label: 'GitHub', href: 'https://github.com/tarekel96', icon: 'github' },
@@ -31,59 +33,51 @@ export const profile: Profile = {
   photoUrl: '/assets/tarek.jpg',
 };
 
-/**
- * Four areas, one sentence each. This replaced a six-card capability grid plus
- * a separate six-group skills section that said much of the same thing twice.
- * Technologies are representative, not an inventory.
- */
 export const expertise: ExpertiseArea[] = [
   {
     icon: 'fullstack',
-    title: 'Full-Stack Engineering',
-    description:
-      'Python services and REST APIs on the backend, React on the front, and the Backend-for-Frontend layer that keeps the contract between them honest.',
-    technologies: ['Python', 'FastAPI', 'Flask', 'React', 'Redux', 'REST APIs'],
+    title: 'Languages, Frameworks & Databases',
+    technologies: ['Python', 'JavaScript', 'SQL', 'FastAPI', 'Flask', 'React', 'MongoDB (Amazon DocumentDB)'],
   },
   {
     icon: 'cloud',
-    title: 'AWS & Cloud Platforms',
-    description:
-      'Event-driven serverless architecture with durable workflow state, built so you can always answer where a job is and why it failed.',
+    title: 'Cloud & Infrastructure',
     technologies: [
-      'Lambda',
-      'Step Functions',
-      'SQS',
-      'S3',
-      'DocumentDB',
-      'CloudWatch',
-    ],
-  },
-  {
-    icon: 'data',
-    title: 'Data Engineering',
-    description:
-      'ETL and normalization across source systems that disagree with each other, plus high-volume streaming and warehouse work.',
-    technologies: [
-      'SQL',
-      'Kafka',
-      'Snowflake',
-      'BigQuery',
-      'SQL Server',
-      'Power BI',
+      'AWS Lambda',
+      'AWS Step Functions',
+      'Amazon S3',
+      'Amazon SNS',
+      'Amazon SQS',
+      'Amazon ECS Fargate',
+      'Docker',
+      'Terraform',
     ],
   },
   {
     icon: 'ai',
-    title: 'Applied AI & Machine Learning',
-    description:
-      'Document intelligence and generative-AI workflows in production, grounded in an M.S. in Data Science and hands-on model experimentation.',
+    title: 'AI Engineering',
     technologies: [
-      'Bedrock',
+      'Amazon Bedrock',
       'Bedrock Data Automation',
-      'Textract',
-      'Comprehend',
-      'scikit-learn',
-      'pandas',
+      'LLM Integration',
+      'Prompt Engineering',
+      'Document Intelligence',
+      'Structured Data Extraction',
+      'Amazon Textract',
+      'Amazon Comprehend',
+    ],
+  },
+  {
+    icon: 'data',
+    title: 'Architecture & Developer Tools',
+    technologies: [
+      'Distributed Systems',
+      'Event-Driven Systems',
+      'REST APIs',
+      'CI/CD',
+      'Azure DevOps',
+      'Claude Code',
+      'Codex',
     ],
   },
 ];

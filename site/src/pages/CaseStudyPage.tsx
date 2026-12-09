@@ -1,5 +1,4 @@
 import { Link as RouterLink, Navigate, useParams } from 'react-router-dom';
-import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
@@ -78,14 +77,6 @@ export default function CaseStudyPage() {
                 {study.link.label}
               </Button>
             </Box>
-          )}
-
-          {study.confidential && (
-            <Alert severity="info" variant="outlined" sx={{ borderRadius: 2 }}>
-              Professional work, described at a high level — no internal service
-              names, storage locations, proprietary schemas, or production
-              architecture detail.
-            </Alert>
           )}
         </Stack>
 

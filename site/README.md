@@ -13,18 +13,18 @@ npm run lint
 
 ## The one thing to know
 
-**All site copy is data in [`src/content/`](src/content/).** Components read
-from it and never hardcode text. To change what the site says, edit a content
-file — you should not need to open a component.
+The profile, technical skills, experience, and project copy live in
+[`src/content/`](src/content/).
 
 | I want to change… | Edit |
 | --- | --- |
 | Name, headline, bio, links, resume, photo | [`src/content/profile.ts`](src/content/profile.ts) |
-| The six capability cards under About | [`src/content/profile.ts`](src/content/profile.ts) (`capabilities`) |
-| Jobs, dates, bullet points | [`src/content/experience.ts`](src/content/experience.ts) |
+| Technical skills | [`src/content/profile.ts`](src/content/profile.ts) (`expertise`) |
+| Jobs, education, and research | [`src/content/experience.ts`](src/content/experience.ts) |
 | Case studies (the `/work/:id` pages) | [`src/content/caseStudies.ts`](src/content/caseStudies.ts) |
-| Skills and education | [`src/content/skills.ts`](src/content/skills.ts) |
-| Site URL, SEO description, nav sections | [`src/content/index.ts`](src/content/index.ts) |
+| Public project catalog (`/portfolio`) | [`src/content/projects.ts`](src/content/projects.ts) |
+| Site URL, route descriptions, nav sections | [`src/content/index.ts`](src/content/index.ts) |
+| Static previews and person structured data | [`index.html`](index.html) |
 | Colors, fonts, spacing, component defaults | [`src/theme.ts`](src/theme.ts) |
 
 Every content file is typed against [`src/content/types.ts`](src/content/types.ts),
@@ -41,12 +41,14 @@ else is automatic:
 - the "next case study" link at the bottom of the previous one,
 - the entry in `sitemap.xml`.
 
-Set `confidential: true` on professional work — it renders the notice explaining
-that the description is deliberately high level. Only set `link` when public code
-genuinely exists.
+Keep professional case studies focused on shareable engineering responsibilities
+and qualitative outcomes. Use `link` for publicly accessible code.
 
-To link a case study from a job, add its `id` to that role's `caseStudyIds` in
-`experience.ts`.
+### Adding a public project
+
+Add a title, description, stack, and public repository URL to the relevant group
+in `src/content/projects.ts`. Add `demo` when a live demo is available. The order
+of the groups and projects in that file controls the order on `/portfolio`.
 
 ### The resume and the photo
 
@@ -66,11 +68,12 @@ src/
   theme.ts      Design tokens: palette, type scale, component defaults.
   components/   Shell and shared pieces (Header, Footer, Section, Seo, …).
   sections/     Home page sections, one file each.
-  pages/        Routes: Home, CaseStudyPage, NotFound.
+  pages/        Routes: Home, PortfolioPage, CaseStudyPage, NotFound.
 ```
 
-`vite.config.ts` imports the content model to generate `dist/sitemap.xml` at
-build time, so the sitemap can never drift from the case studies.
+`vite.config.ts` generates `dist/sitemap.xml` from the portfolio and case study
+routes at build time. The legacy `/about` and `/resume` paths open the About and
+Experience sections on the homepage.
 
 ## Conventions
 
@@ -82,17 +85,6 @@ build time, so the sitemap can never drift from the case studies.
   value in both `tokens.light` and `tokens.dark`.
 - Motion is minimal, and the reduced-motion preference is honoured globally in
   `theme.ts`.
-
-## Content accuracy
-
-`experience.ts`, `caseStudies.ts`, and `skills.ts` contain `TODO(tarek)` comments
-marking claims that need confirmation before publication — a performance metric,
-a job title, and the framing of TypeScript/MUI experience. Resolve the comment
-when you confirm the fact; don't add unverified numbers.
-
-Professional case studies are written to respect employer confidentiality: no
-internal service names, storage locations, proprietary schemas, raw business
-rules, or production architecture detail. Keep it that way when editing.
 
 ## Deployment
 

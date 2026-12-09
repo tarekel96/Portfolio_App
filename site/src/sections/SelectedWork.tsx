@@ -1,21 +1,20 @@
 import { Link as RouterLink } from 'react-router-dom';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Section } from '../components/Section';
-import { caseStudies } from '../content';
+import { caseStudies, portfolioPage } from '../content';
 
 export function SelectedWork() {
   return (
-    <Section
-      id="work"
-      eyebrow="Selected work"
-      title="Case studies"
-      intro="Professional work is described at a level that respects employer confidentiality."
-    >
+    <Section id="work" title="Selected work">
+      <Button component={RouterLink} to={portfolioPage.path} variant="outlined" sx={{ mb: 3 }}>
+        Browse public projects
+      </Button>
       <Box
         sx={{
           display: 'grid',
@@ -36,7 +35,7 @@ export function SelectedWork() {
               transition: 'border-color 160ms ease, transform 160ms ease',
               '&:hover': { borderColor: 'primary.main' },
               '&:hover .case-arrow': { transform: 'translateX(3px)' },
-              '&:focus-within': { borderColor: 'primary.main' },
+              '&:focus-within': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 },
             }}
           >
             <Stack spacing={2} sx={{ height: '100%' }}>

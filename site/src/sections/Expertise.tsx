@@ -9,7 +9,7 @@ import { expertiseIcons } from '../components/icons';
 
 export function Expertise() {
   return (
-    <Section id="expertise" eyebrow="Expertise" title="Areas of focus">
+    <Section id="expertise" title="Technical skills">
       <Box
         sx={{
           display: 'grid',
@@ -30,7 +30,7 @@ export function Expertise() {
                 '&:hover': { borderColor: 'primary.main' },
               }}
             >
-              <Stack spacing={1.75} sx={{ height: '100%' }}>
+              <Stack spacing={1.75}>
                 <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
                   <Icon sx={{ color: 'primary.main', fontSize: 22 }} />
                   <Typography variant="h4" component="h3">
@@ -38,15 +38,14 @@ export function Expertise() {
                   </Typography>
                 </Stack>
 
-                <Typography variant="body2" color="text.secondary">
-                  {area.description}
-                </Typography>
-
-                <Box sx={{ flexGrow: 1 }} />
-
-                <Stack direction="row" spacing={0.75} sx={{ flexWrap: 'wrap', gap: 0.75 }}>
+                <Stack
+                  component="ul"
+                  role="list"
+                  direction="row"
+                  sx={{ flexWrap: 'wrap', gap: 0.75, listStyle: 'none', p: 0, m: 0 }}
+                >
                   {area.technologies.map((tech) => (
-                    <Chip key={tech} label={tech} size="small" variant="outlined" />
+                    <Chip key={tech} component="li" label={tech} size="small" variant="outlined" />
                   ))}
                 </Stack>
               </Stack>
